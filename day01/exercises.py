@@ -24,8 +24,8 @@ Replace `return None` with your own code. Stuck after 20 minutes? Ask for Hint 1
 #   bytes_to_megabytes(5242880)  -> 5.0
 #   bytes_to_megabytes(1500000)  -> 1.43
 def bytes_to_megabytes(num_bytes):
-    # YOUR CODE HERE
-    return None
+    num_megabytes = num_bytes/1048576
+    return round(num_megabytes, 2)
 
 
 # ---------------------------------------------------------------------------
@@ -43,8 +43,9 @@ def bytes_to_megabytes(num_bytes):
 #   traffic_report("10.0.0.5", "1000", "500") -> (1500, "Host 10.0.0.5 transferred 1500 bytes")
 #   traffic_report("8.8.8.8", "0", "64")      -> (64, "Host 8.8.8.8 transferred 64 bytes")
 def traffic_report(host, sent_text, received_text):
-    # YOUR CODE HERE
-    return None
+    return_total = int(sent_text) + int(received_text)
+    message = f"Host {host} transferred {return_total} bytes"
+    return return_total, message
 
 
 # ---------------------------------------------------------------------------
@@ -61,8 +62,11 @@ def traffic_report(host, sent_text, received_text):
 #
 # Tools you'll need: //, % and f-string formatting like {value:02d}
 def session_duration(total_seconds):
-    # YOUR CODE HERE
-    return None
+    hours = total_seconds // 3600
+    leftover = total_seconds % 3600
+    minutes = leftover // 60
+    seconds = leftover % 60
+    return f"{hours:02d}:{minutes:02d}:{seconds:02d}"
 
 
 # ---------------------------------------------------------------------------
