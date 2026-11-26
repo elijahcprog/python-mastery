@@ -18,8 +18,12 @@ before running the tests.
 # Rewrite Day 1's session_duration WITHOUT looking at your old code.
 #   session_duration(3661) -> "01:01:01"
 def session_duration(total_seconds):
-    # YOUR CODE HERE
-    return None
+    hours = total_seconds // 3600
+    leftover = total_seconds % 3600
+    minutes = leftover // 60
+    seconds = leftover % 60
+    return f"{hours:02d}:{minutes:02d}:{seconds:02d}"
+
 
 
 # ---------------------------------------------------------------------------
@@ -39,8 +43,15 @@ def session_duration(total_seconds):
 #   classify_port(50000) -> "dynamic"
 #   classify_port(70000) -> "invalid"
 def classify_port(port):
-    # YOUR CODE HERE
-    return None
+    if 0 <= port <= 1023:
+        return "well-known"
+    elif 1024 <= port <= 49151:
+        return "registered"
+    elif 49152 <= port <= 65535:
+        return "dynamic"
+    else:
+        return "invalid"
+    
 
 
 # ---------------------------------------------------------------------------
@@ -57,8 +68,14 @@ def classify_port(port):
 #
 # Use a while loop: you don't know in advance how many steps it takes.
 def hours_to_reach(start, target):
-    # YOUR CODE HERE
-    return None
+    if start >= target:
+        return 0
+
+    hours = 0
+    while start < target:
+        start *= 2
+        hours += 1
+    return hours
 
 
 # ---------------------------------------------------------------------------
@@ -76,8 +93,19 @@ def hours_to_reach(start, target):
 #
 # Hint for later: you'll need TWO variables that you update inside the loop.
 def longest_fail_streak(log):
-    # YOUR CODE HERE
-    return None
+    current_streak = 0
+    longest_streak = 0
+    for attack in log:
+        if attack == "S":
+            current_streak = 0
+            continue
+        elif len(log) == 0:
+            return 0
+        current_streak += 1
+        if current_streak > longest_streak:
+            longest_streak = current_streak
+    return longest_streak
+    
 
 
 # Playground: python day02\exercises.py
