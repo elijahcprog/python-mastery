@@ -15,3 +15,4 @@ A 42-day course taking me from Python refresher to hard LeetCode problems and in
 |---|---|---|
 | 1 | Setup, Git refresher, variables and types | ✅ |
 | 2 | Decisions, loops, running totals | ✅ |
+| 3 | Functions properly, and reading your Git history | |
