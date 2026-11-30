@@ -16,10 +16,21 @@ Check your answers (from the python-mastery folder):
 #   is_palindrome_number(-121) -> False
 #   is_palindrome_number(10)   -> False
 def is_palindrome_number(x):
-    # YOUR CODE HERE
-    return None
+    if x < 0:
+        return False
+    original_num = x
+    reversed = 0
+    while x:
+        digit = x % 10
+        reversed = reversed * 10 + digit
+        x = x // 10
 
+    if original_num == reversed:
+        return True
+    else: 
+        return False
 
+    
 # ---------------------------------------------------------------------------
 # Exercise 1: Newest alerts first (about 10 min)
 # ---------------------------------------------------------------------------
@@ -35,8 +46,10 @@ def is_palindrome_number(x):
 #
 # Don't change the original list. Slicing is your friend (re-read the trap in Part C).
 def newest_first(alerts, n=3):
-    # YOUR CODE HERE
-    return None
+    if n > len(alerts):
+        return alerts[::-1]
+    else:
+        return alerts[:-n-1:-1]
 
 
 # ---------------------------------------------------------------------------
@@ -55,8 +68,7 @@ def newest_first(alerts, n=3):
 #
 # Do it in ONE line with a list comprehension.
 def risky_ports(ports):
-    # YOUR CODE HERE
-    return None
+    return [port for port in ports if port < 1024 and port not in (80, 443)]
 
 
 # ---------------------------------------------------------------------------
@@ -75,8 +87,22 @@ def risky_ports(ports):
 # This is called run-length encoding, and it's a real compression technique.
 # Watch out for the last run: it's the one people forget to add.
 def compress_log(log):
-    # YOUR CODE HERE
-    return None
+    if len(log) == 0:
+        return []
+
+    current_run = 0
+    encoding_list = []
+    current_letter = log[0]
+    for letter in log:
+        if letter == current_letter:
+            current_run += 1
+        else:
+            encoding_list.append((current_letter, current_run))
+            current_letter = letter
+            current_run = 1
+    encoding_list.append((letter, current_run))
+    return encoding_list
+    
 
 
 # Playground: python day04\exercises.py
