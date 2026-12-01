@@ -14,8 +14,21 @@ Check your answers (from the python-mastery folder):
 #   compress_log("SSFFFFS") -> [("S", 2), ("F", 4), ("S", 1)]
 #   compress_log("")        -> []
 def compress_log(log):
-    # YOUR CODE HERE
-    return None
+    if len(log) == 0:
+        return []
+
+    encoding_set = []
+    current_run = 0
+    last_letter = log[0]
+    for letter in log:
+        if letter == last_letter:
+            current_run += 1
+        else:
+            encoding_set.append((last_letter, current_run))
+            current_run = 1
+            last_letter = letter
+    encoding_set.append((letter, current_run))
+    return encoding_set
 
 
 # ---------------------------------------------------------------------------
@@ -32,10 +45,11 @@ def compress_log(log):
 #
 # Use the counting pattern from Part B.
 def count_failures(events):
-    # YOUR CODE HERE
-    return None
-
-
+    failures = {}
+    for ip, outcome in events:
+        if outcome == "FAIL":
+            failures[ip] = failures.get(ip,0) + 1
+    return failures
 # ---------------------------------------------------------------------------
 # Exercise 2: New vs returning IPs (about 15 min)
 # ---------------------------------------------------------------------------
@@ -53,8 +67,12 @@ def count_failures(events):
 #
 # Use set maths from Part C. No loops needed!
 def ip_report(today, known):
-    # YOUR CODE HERE
-    return None
+    todays_ip = set(today)
+    known_ips = set(known)
+    report = {}
+    report["new"] = sorted(list(todays_ip - known_ips))
+    report["returning"] = sorted(list(todays_ip & known_ips))
+    return report
 
 
 # ---------------------------------------------------------------------------
@@ -75,8 +93,13 @@ def ip_report(today, known):
 #
 # Hint for structure: build a dict where each value is a SET of IPs.
 def suspicious_users(logins, max_ips=2):
-    # YOUR CODE HERE
-    return None
+    user_logins = {}
+    for user, ip in logins:
+        if user not in user_logins:
+            user_logins[user] = set()
+        user_logins[user].add(ip)
+    return sorted([user for user, ips in user_logins.items() if len(ips) > max_ips])
+
 
 
 # Playground: python day05\exercises.py
