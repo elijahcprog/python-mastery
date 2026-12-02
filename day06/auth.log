@@ -1,0 +1,11 @@
+# auth.log: sample login log for Day 6
+# format: DATE TIME STATUS USER IP
+
+2026-12-01 09:15:02 FAIL alice 10.0.0.5
+2026-12-01 09:15:09 FAIL alice 10.0.0.5
+2026-12-01 09:16:00 OK bob 192.168.1.20
+
+2026-12-01 09:16:30 FAIL alice 10.0.0.5
+2026-12-01 09:17:45 FAIL carol 8.8.4.4
+2026-12-01 09:18:02 OK alice 10.0.0.5
+   2026-12-01 09:20:11 FAIL bob 172.16.0.3
